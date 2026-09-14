@@ -7,7 +7,11 @@ import {
   SiMysql,
   SiMongodb,
   SiPostgresql,
+  SiOpenjdk,
+  SiPhp,
   SiCplusplus,
+  SiSharp,
+  SiDocker,
 } from 'react-icons/si';
 import { GiTestTubes } from 'react-icons/gi'; // para testes (JUnit, Mockito)
 
@@ -116,8 +120,8 @@ const About: React.FC<AboutProps> = ({ className }) => {
   const stats: Stat[] = [
     { number: '1000+', label: 'Horas de Código' },
     { number: '10+', label: 'Projetos de Estudo' },
-    { number: '2', label: 'Stacks de Tecnologia' },
-    { number: '100%', label: 'Dedicação' },
+    { number: '2', label: 'Formações Concluídas' },
+    { number: '100%', label: 'Aprendizado Contínuo' },
   ];
 
   /**
@@ -142,11 +146,9 @@ const About: React.FC<AboutProps> = ({ className }) => {
   ];
 
   const technologiesBack: Technology[] = [
-    { name: 'C++', icon: SiCplusplus },
+    { name: 'Java', icon: SiOpenjdk },
     { name: 'Lógica de Programação', icon: Code },
     { name: 'Estrutura de Dados', icon: FaDatabase },
-    { name: 'Java', icon: SiJavascript }, //mudar icone para Java
-    { name: 'JDK/JVM', icon: FaDatabase },
     { name: 'Spring Boot', icon: SiSpringboot },
     { name: 'APIs RESTful', icon: FaDatabase },
     { name: 'MySQL', icon: SiMysql },
@@ -155,6 +157,10 @@ const About: React.FC<AboutProps> = ({ className }) => {
     { name: 'Mockito', icon: GiTestTubes },
     { name: 'MongoDB', icon: SiMongodb },
     { name: 'PostgreSQL', icon: SiPostgresql },
+    { name: 'PHP', icon: SiPhp },
+    { name: 'C++', icon: SiCplusplus },
+    { name: 'C#', icon: SiSharp },
+    { name: 'Docker', icon: SiDocker },
   ];
 
   /**
@@ -283,35 +289,41 @@ const About: React.FC<AboutProps> = ({ className }) => {
           viewport={{ once: true, amount: 0.3 }}
         >
           <SectionTitle variants={itemVariants}>Sobre Mim</SectionTitle>
-          <>
-            <Description variants={itemVariants}>
-              Sou Desenvolvedor Full Stack formado pela EBAC e graduando em
-              Análise e Desenvolvimento de Sistemas pela Estácio. Minha
-              trajetória inclui experiência real em desenvolvimento front-end na
-              Lacrei Saúde e em projetos pessoais onde foquei em acessibilidade
-              (WCAG) e arquitetura de componentes com Atomic Design. Atualmente,
-              estou me aprofundando em C++, buscando entender a base da
-              computação e construir sistemas de alta eficiência e performance.
-            </Description>
 
-            {/* Estatísticas */}
-            <StatsContainer variants={itemVariants}>
-              {stats.map((stat, index) => (
-                <StatItem
-                  key={stat.label}
-                  variants={statVariants}
-                  custom={index}
-                  whileHover={{
-                    scale: 1.05,
-                    transition: { type: 'spring', stiffness: 300, damping: 20 },
-                  }}
-                >
-                  <StatNumber>{stat.number}</StatNumber>
-                  <StatLabel>{stat.label}</StatLabel>
-                </StatItem>
-              ))}
-            </StatsContainer>
-          </>
+          <Description variants={itemVariants}>
+            Sou Desenvolvedor Full-Stack, formado nos cursos de Front-End e
+            Back-End Java pela EBAC, e graduando em Análise e Desenvolvimento
+            de Sistemas pela Estácio. Minha trajetória combina fundamentação
+            acadêmica (redes, banco de dados, arquitetura de computadores,
+            segurança da informação) com prática de mercado — atuei como
+            desenvolvedor front-end voluntário no projeto Lacrei Saúde, onde
+            apliquei acessibilidade (WCAG) e Atomic Design em um contexto
+            real.
+            <br />
+            <br />
+            Tenho facilidade para aprender novas stacks rapidamente: já
+            construí aplicações com React, Next.js e Java/Spring Boot, além de
+            experiência inicial com PHP, C++ e C#, sempre buscando entender a
+            fundo como as coisas funcionam antes de escalar em complexidade.
+          </Description>
+
+          {/* Estatísticas */}
+          <StatsContainer variants={itemVariants}>
+            {stats.map((stat, index) => (
+              <StatItem
+                key={stat.label}
+                variants={statVariants}
+                custom={index}
+                whileHover={{
+                  scale: 1.05,
+                  transition: { type: 'spring', stiffness: 300, damping: 20 },
+                }}
+              >
+                <StatNumber>{stat.number}</StatNumber>
+                <StatLabel>{stat.label}</StatLabel>
+              </StatItem>
+            ))}
+          </StatsContainer>
         </TextContent>
 
         {/* Habilidades e tecnologias */}

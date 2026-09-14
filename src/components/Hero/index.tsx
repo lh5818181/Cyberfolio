@@ -146,17 +146,12 @@ const Hero: React.FC<HeroProps> = ({ className }) => {
 
           {/* Subtítulo */}
           <Subtitle variants={itemVariants}>
-            Desenvolvedor Full-Stack | Graduando em Análise e Desenvolvimento de
-            Sistemas | Foco em C++ e Sistemas de Alta Performance
+            Desenvolvedor Full-Stack | Formado em Front-End e Back-End Java pela EBAC | Graduando em Análise e Desenvolvimento de Sistemas
           </Subtitle>
 
           {/* Descrição */}
           <Description variants={itemVariants}>
-            Especialista na criação de interfaces modernas, acessíveis e
-            escaláveis com React e TypeScript. Atualmente, direciono minha
-            evolução técnica para o desenvolvimento de sistemas robustos com
-            C++, combinando agilidade no front-end com solidez na lógica de
-            baixo nível.
+            Construo interfaces modernas com React, Next.js e TypeScript, e sistemas back-end robustos com Java e Spring Boot. Tenho facilidade para me adaptar a novas linguagens e frameworks — já transitei entre JavaScript, Java e C#/C++ — e estou sempre em busca do próximo desafio técnico para aprender.
           </Description>
 
           {/* Botões de ação */}
