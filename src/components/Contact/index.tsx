@@ -104,7 +104,7 @@ const Contact: React.FC<ContactProps> = ({ className }) => {
     {
       icon: Mail,
       label: 'Email',
-      value: 'lh5818181@gmai.com',
+      value: 'lh5818181@gmail.com',
     },
     {
       icon: Phone,
