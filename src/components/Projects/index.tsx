@@ -79,7 +79,7 @@ const Projects: React.FC<ProjectsProps> = ({ className }) => {
     { id: 'react', label: 'React' },
     { id: 'web', label: 'Web' },
     { id: 'Back-End', label: 'Back-End' },
-    { id: 'mobile', label: 'Mobile' },
+    // { id: 'mobile', label: 'Mobile' },
     { id: 'design', label: 'Design' },
     { id: 'templates', label: 'Templates' },
   ];
@@ -88,72 +88,6 @@ const Projects: React.FC<ProjectsProps> = ({ className }) => {
    * Lista de projetos
    */
   const projects: Project[] = [
-    {
-      id: 'gerenciador-financeiro',
-      title: 'Gerenciador Financeiro (Android)',
-      description:
-        'App Android de gestão financeira pessoal criado com o Google AI Studio, com integração de IA (Gemini) para auxiliar no controle das finanças.',
-      fullDescription:
-        'Aplicativo Android de gerenciamento financeiro pessoal, criado com o Google AI Studio e Kotlin. O app ajuda no controle de gastos e na organização financeira, com integração à API Gemini para recursos de inteligência artificial. Projeto desenvolvido no Android Studio, com execução em emulador ou dispositivo físico.',
-      technologies: ['Kotlin', 'Android', 'Gemini AI', 'Android Studio'],
-      category: 'mobile',
-      githubUrl:
-        'https://github.com/lh5818181/GerenciadorFinanceiroTeste',
-      liveUrl: '#',
-      imageColor:
-        'linear-gradient(135deg, #134e5e 0%, #71b280 100%)',
-    },
-    {
-      id: 'saas-project-manager-api',
-      title: 'SaaS Project Manager - API',
-      description:
-        'API robusta para gerenciamento de projetos e tarefas (Kanban) com Node.js, TypeScript, Prisma e autenticação JWT.',
-      fullDescription:
-        'API completa para gerenciamento de projetos e tarefas em formato Kanban, construída com Node.js, TypeScript, Express e Prisma (PostgreSQL via Docker). Conta com autenticação segura — registro com senha criptografada (Bcrypt), login com Access Token e Refresh Token (JWT) e verificação de e-mail — validação com Zod, CRUD de projetos com controle de dono e membro, e gerenciamento de tarefas com status Kanban.',
-      technologies: [
-        'Node.js',
-        'TypeScript',
-        'Express',
-        'Prisma',
-        'PostgreSQL',
-        'JWT',
-        'Zod',
-        'Docker',
-      ],
-      category: 'Back-End',
-      githubUrl: 'https://github.com/lh5818181/saas-project-manager-api',
-      liveUrl: '#',
-      imageColor:
-        'linear-gradient(135deg, #141e30 0%, #243b55 100%)',
-    },
-    {
-      id: 'biblioteca-cpp',
-      title: 'Sistema de Biblioteca em C++',
-      description:
-        'Sistema de biblioteca em C++ com POO, persistência em CSV, empréstimos e devoluções e dashboard de relatórios.',
-      fullDescription:
-        'Projeto prático em C++ para consolidar conhecimentos avançados da linguagem e Programação Orientada a Objetos. O sistema separa as entidades Livro e Autor com associações por ponteiros, persiste os dados em arquivos CSV normalizados (livros.csv e autores.csv), gerencia empréstimos e devoluções com travas de segurança, e inclui um dashboard de relatórios estatísticos em tempo real (acervo total, disponibilidade e autor mais popular) e tratamento defensivo de exceções.',
-      technologies: ['C++', 'POO', 'CSV', 'STL'],
-      category: 'Back-End',
-      githubUrl: 'https://github.com/lh5818181/biblioteca-cpp',
-      liveUrl: '#',
-      imageColor:
-        'linear-gradient(135deg, #3a1c71 0%, #d76d77 50%, #ffaf7b 100%)',
-    },
-    {
-      id: 'mini-twitter',
-      title: 'Mini Twitter - Front-End',
-      description:
-        'Rede social inspirada no Twitter com React e Vite: autenticação, timeline, posts com imagem, likes, busca e 27 testes com Vitest.',
-      fullDescription:
-        'Aplicação front-end moderna de rede social inspirada no Twitter, desenvolvida com React e Vite para processo seletivo. Inclui autenticação completa (login e registro com validações), timeline pública, criação de posts com suporte a imagens e Markdown, sistema de likes, busca com debounce, paginação local e layout responsivo. O projeto conta com 27 testes unitários passando com Vitest.',
-      technologies: ['React', 'Vite', 'JavaScript', 'Vitest'],
-      category: 'react',
-      githubUrl: 'https://github.com/lh5818181/mini-twitter-frontend',
-      liveUrl: '#',
-      imageColor:
-        'linear-gradient(135deg, #1da1f2 0%, #0f3460 100%)',
-    },
     {
       id: '1',
       title: 'Template Acelerador de Landing Pages',
