@@ -52,7 +52,7 @@ const Header: React.FC<HeaderProps> = ({ className }) => {
   const [isScrolled, setIsScrolled] = useState<boolean>(false);
 
   // Estado para seção ativa
-  const [activeSection, setActiveSection] = useState<string>('inicio');
+  const [activeSection, setActiveSection] = useState<string>('home');
 
   /**
    * Itens de navegação
@@ -83,7 +83,7 @@ const Header: React.FC<HeaderProps> = ({ className }) => {
    */
   useEffect(() => {
     const handleScrollSpy = (): void => {
-      const sections = ['hero', 'about', 'projects', 'contact'];
+      const sections = ['home', 'about', 'projects', 'contact'];
       const scrollPosition = window.scrollY + 100;
 
       for (const section of sections) {
@@ -219,7 +219,7 @@ const Header: React.FC<HeaderProps> = ({ className }) => {
           initial="initial"
           animate="animate"
           whileHover="hover"
-          onClick={() => handleNavigation('#inicio')}
+          onClick={() => handleNavigation('#home')}
         >
           LH.dev
         </Logo>
@@ -258,7 +258,11 @@ const Header: React.FC<HeaderProps> = ({ className }) => {
           </CTAButton>
 
           {/* Botão Menu Mobile */}
-          <MobileMenuButton onClick={toggleMobileMenu}>
+          <MobileMenuButton
+            onClick={toggleMobileMenu}
+            aria-label="Abrir menu de navegação"
+            aria-expanded={isMobileMenuOpen}
+          >
             <Menu size={24} />
           </MobileMenuButton>
         </Navigation>
@@ -285,7 +289,10 @@ const Header: React.FC<HeaderProps> = ({ className }) => {
               exit="exit"
             >
               {/* Botão Fechar */}
-              <MobileMenuCloseButton onClick={closeMobileMenu}>
+              <MobileMenuCloseButton
+                onClick={closeMobileMenu}
+                aria-label="Fechar menu de navegação"
+              >
                 <X size={24} />
               </MobileMenuCloseButton>
 

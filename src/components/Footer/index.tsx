@@ -18,8 +18,6 @@ import {
   FooterLink,
   FooterBottom,
   Copyright,
-  LegalLinks,
-  LegalLink,
   BackToTopButton,
   FooterBackgroundEffect,
 } from './styles';
@@ -80,7 +78,7 @@ const Footer: React.FC<FooterProps> = ({ className }) => {
     },
     {
       icon: Instagram,
-      href: 'https://instagram.com',
+      href: 'https://www.instagram.com/riq.neo/',
       label: 'Instagram',
     },
     {
@@ -104,9 +102,9 @@ const Footer: React.FC<FooterProps> = ({ className }) => {
    * Links de serviços
    */
   const serviceLinks: FooterNavLink[] = [
-    { label: 'Desenvolvimento Web', href: '#services' },
-    { label: 'Aplicações Mobile', href: '#services' },
-    { label: 'UI/UX Design', href: '#services' },
+    { label: 'Desenvolvimento Web', href: '#projects' },
+    { label: 'Aplicações Mobile', href: '#projects' },
+    { label: 'UI/UX Design', href: '#projects' },
   ];
 
   /**
@@ -262,6 +260,7 @@ const Footer: React.FC<FooterProps> = ({ className }) => {
                       }}
                       whileTap={{ scale: 0.9 }}
                       title={social.label}
+                      aria-label={social.label}
                     >
                       <IconComponent size={18} />
                     </FooterSocialLink>
@@ -344,27 +343,6 @@ const Footer: React.FC<FooterProps> = ({ className }) => {
               © {new Date().getFullYear()} Luís Henrique. Todos os direitos
               reservados.
             </Copyright>
-
-            <LegalLinks>
-              <LegalLink
-                whileHover={{
-                  scale: 1.05,
-                  transition: { type: 'spring', stiffness: 300, damping: 20 },
-                }}
-                onClick={() => handleNavigation('#privacy')}
-              >
-                Privacidade
-              </LegalLink>
-              <LegalLink
-                whileHover={{
-                  scale: 1.05,
-                  transition: { type: 'spring', stiffness: 300, damping: 20 },
-                }}
-                onClick={() => handleNavigation('#terms')}
-              >
-                Termos
-              </LegalLink>
-            </LegalLinks>
           </FooterBottom>
         </FooterContent>
       </FooterContainer>
@@ -383,6 +361,7 @@ const Footer: React.FC<FooterProps> = ({ className }) => {
           whileTap={{ scale: 0.9 }}
           onClick={scrollToTop}
           title="Voltar ao topo"
+          aria-label="Voltar ao topo"
         >
           <ChevronUp size={24} />
         </BackToTopButton>

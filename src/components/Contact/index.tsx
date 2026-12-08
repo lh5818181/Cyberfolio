@@ -134,7 +134,7 @@ const Contact: React.FC<ContactProps> = ({ className }) => {
     },
     {
       icon: Instagram,
-      href: 'https://instagram.com',
+      href: 'https://www.instagram.com/riq.neo/',
       label: 'Instagram',
     },
   ];
@@ -364,6 +364,7 @@ const Contact: React.FC<ContactProps> = ({ className }) => {
                   }}
                   whileTap={{ scale: 0.9 }}
                   title={social.label}
+                  aria-label={social.label}
                 >
                   <IconComponent size={20} />
                 </SocialLink>

@@ -2,6 +2,8 @@
 
 Um portfólio web moderno e responsivo desenvolvido com React, TypeScript, Vite e Styled-components, apresentando um design cósmico suave com animações fluidas e interações envolventes.
 
+🔗 **Demo ao vivo:** https://cyberfolio-five.vercel.app/
+
 ## 🚀 Funcionalidades
 
 ### 🎨 Design & UX
@@ -20,7 +22,7 @@ Um portfólio web moderno e responsivo desenvolvido com React, TypeScript, Vite 
 - **Footer Completo**: Links organizados e botão "voltar ao topo"
 
 ### 💻 Tecnologias Utilizadas
-- **React 18** - Biblioteca para interfaces de usuário
+- **React 19** - Biblioteca para interfaces de usuário
 - **TypeScript** - Tipagem estática para JavaScript
 - **Vite** - Build tool rápido e moderno
 - **Styled-components** - CSS-in-JS para estilização
@@ -62,13 +64,13 @@ src/
 ## 🛠️ Instalação e Uso
 
 ### Pré-requisitos
-- Node.js (versão 16 ou superior)
+- Node.js 20.19+ ou 22.12+ (exigido pelo Vite 7)
 - npm ou pnpm
 
 ### Instalação
 ```bash
 # Clone o repositório
-git clone <url-do-repositorio>
+git clone https://github.com/lh5818181/Cyberfolio.git
 
 # Entre na pasta do projeto
 cd Cyberfolio
@@ -138,7 +140,6 @@ O design é totalmente responsivo com breakpoints otimizados:
 
 ## ⚡ Performance
 
-- **Lazy Loading**: Componentes carregados sob demanda
 - **Otimização de Imagens**: Formatos modernos e compressão
 - **Code Splitting**: Bundle otimizado pelo Vite
 - **CSS-in-JS**: Estilos carregados apenas quando necessários
@@ -197,8 +198,8 @@ Contribuições são bem-vindas! Sinta-se à vontade para:
 **Luís Henrique** - Desenvolvedor Full-Stack
 
 - 📧 Email: lh5818181@gmail.com
-- 💼 LinkedIn: [https://www.linkedin.com/in/luis-henrique-fullstack/](https://linkedin.com)
-- 🐱 GitHub: [https://github.com/lh5818181](https://github.com)
+- 💼 LinkedIn: [luis-henrique-fullstack](https://www.linkedin.com/in/luis-henrique-fullstack/)
+- 🐱 GitHub: [lh5818181](https://github.com/lh5818181)
 
 ---
 

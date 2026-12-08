@@ -266,7 +266,7 @@ const Projects: React.FC<ProjectsProps> = ({ className }) => {
       ],
       category: 'design',
       githubUrl: 'https://github.com/lh5818181/link-bio-tech',
-      liveUrl: 'https://link-bio-tech.vercel.app/', // ← atualize após o deploy
+      liveUrl: 'https://link-bio-tech.vercel.app/',
       imageColor: 'url(/assets/images/link-bio.png)',
     },
     // {
@@ -314,6 +314,16 @@ const Projects: React.FC<ProjectsProps> = ({ className }) => {
   const closeProjectModal = (): void => {
     setSelectedProject(null);
   };
+
+  /**
+   * Verifica se uma URL é um link válido.
+   * URLs '#' ou vazias significam "sem link" (ex.: BeTalent não tem demo
+   * ao vivo; Lacrei não tem repositório público) e o botão não é renderizado.
+   * @param url - URL a verificar
+   * @returns True se a URL aponta para um destino real
+   */
+  const hasLink = (url: string): boolean =>
+    url.trim() !== '' && url.trim() !== '#';
 
   /**
    * Função para obter cor da tag de tecnologia
@@ -478,28 +488,34 @@ const Projects: React.FC<ProjectsProps> = ({ className }) => {
                 </TechTags>
 
                 <ProjectLinks>
-                  <ProjectLink
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    $type="github"
-                    whileHover={{ scale: 1.1 }}
-                    whileTap={{ scale: 0.9 }}
-                    onClick={(e) => e.stopPropagation()}
-                  >
-                    <Github size={18} />
-                  </ProjectLink>
-                  <ProjectLink
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    $type="live"
-                    whileHover={{ scale: 1.1 }}
-                    whileTap={{ scale: 0.9 }}
-                    onClick={(e) => e.stopPropagation()}
-                  >
-                    <ExternalLink size={18} />
-                  </ProjectLink>
+                  {hasLink(project.githubUrl) && (
+                    <ProjectLink
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      $type="github"
+                      whileHover={{ scale: 1.1 }}
+                      whileTap={{ scale: 0.9 }}
+                      onClick={(e) => e.stopPropagation()}
+                      aria-label={`Ver código de ${project.title} no GitHub`}
+                    >
+                      <Github size={18} />
+                    </ProjectLink>
+                  )}
+                  {hasLink(project.liveUrl) && (
+                    <ProjectLink
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      $type="live"
+                      whileHover={{ scale: 1.1 }}
+                      whileTap={{ scale: 0.9 }}
+                      onClick={(e) => e.stopPropagation()}
+                      aria-label={`Ver demonstração de ${project.title}`}
+                    >
+                      <ExternalLink size={18} />
+                    </ProjectLink>
+                  )}
                 </ProjectLinks>
               </ProjectContent>
             </ProjectCard>
@@ -524,7 +540,10 @@ const Projects: React.FC<ProjectsProps> = ({ className }) => {
               exit="exit"
               onClick={(e) => e.stopPropagation()}
             >
-              <ModalCloseButton onClick={closeProjectModal}>
+              <ModalCloseButton
+                onClick={closeProjectModal}
+                aria-label="Fechar detalhes do projeto"
+              >
                 <X size={20} />
               </ModalCloseButton>
 
@@ -656,24 +675,30 @@ const Projects: React.FC<ProjectsProps> = ({ className }) => {
                 <ProjectLinks
                   style={{ justifyContent: 'center', marginTop: '2rem' }}
                 >
-                  <ProjectLink
-                    href={selectedProject.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    $type="github"
-                    style={{ width: '50px', height: '50px' }}
-                  >
-                    <Github size={24} />
-                  </ProjectLink>
-                  <ProjectLink
-                    href={selectedProject.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    $type="live"
-                    style={{ width: '50px', height: '50px' }}
-                  >
-                    <ExternalLink size={24} />
-                  </ProjectLink>
+                  {hasLink(selectedProject.githubUrl) && (
+                    <ProjectLink
+                      href={selectedProject.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      $type="github"
+                      style={{ width: '50px', height: '50px' }}
+                      aria-label={`Ver código de ${selectedProject.title} no GitHub`}
+                    >
+                      <Github size={24} />
+                    </ProjectLink>
+                  )}
+                  {hasLink(selectedProject.liveUrl) && (
+                    <ProjectLink
+                      href={selectedProject.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      $type="live"
+                      style={{ width: '50px', height: '50px' }}
+                      aria-label={`Ver demonstração de ${selectedProject.title}`}
+                    >
+                      <ExternalLink size={24} />
+                    </ProjectLink>
+                  )}
                 </ProjectLinks>
               </ModalInner>
             </ModalContent>
