@@ -94,7 +94,7 @@ const Projects: React.FC<ProjectsProps> = ({ className }) => {
       description:
         'Template configurável para criar landing pages de alta conversão com React, TypeScript e foco em performance e acessibilidade.',
       fullDescription:
-        'Este é um template de landing page de código aberto, projetado para acelerar o desenvolvimento. Construído com React e TypeScript, ele é totalmente personalizável através de arquivos de configuração de tema e conteúdo. O template já vem com seções pré-construídas, design responsivo, otimizações de performance (lazy loading), práticas de acessibilidade (WCAG 2.1) e um formulário de contato inteligente com validação e integração para webhooks (Zapier, Make.com), permitindo que desenvolvedores lancem projetos de alta qualidade em tempo recorde.',
+        'Este é um template de landing page de código aberto, projetado para acelerar o desenvolvimento. Construído com React e TypeScript, ele é totalmente personalizável através de arquivos de configuração de tema e conteúdo. O template já vem com seções pré-construídas, design responsivo, práticas de acessibilidade (WCAG 2.1), seção de perguntas frequentes (FAQ) e formulário de contato com validação que envia a mensagem direto para o WhatsApp, além de botão flutuante de WhatsApp. Todo o conteúdo é editável em arquivos de configuração, sem mexer nos componentes.',
       technologies: [
         'React',
         'TypeScript',
@@ -155,7 +155,7 @@ const Projects: React.FC<ProjectsProps> = ({ className }) => {
       description:
         'Desenvolvimento do meu portfólio pessoal com design cósmico, animações fluidas e foco em performance e experiência do usuário',
       fullDescription:
-        'Este projeto é a minha vitrine profissional, desenvolvido do zero com React, TypeScript e Vite. O objetivo foi criar uma experiência imersiva e memorável, utilizando um tema cósmico com gradientes profundos e animações fluidas com Framer Motion. A arquitetura foi pensada para ser modular e escalável, com componentes estilizados via Styled Components. Grande atenção foi dada à performance, com lazy loading de componentes e otimizações de build, e à qualidade do código, com a implementação de ESLint, Prettier e checagem de tipos para garantir um desenvolvimento robusto e consistente.',
+        'Este projeto é a minha vitrine profissional, desenvolvido do zero com React, TypeScript e Vite. O objetivo foi criar uma experiência imersiva e memorável, utilizando um tema cósmico com gradientes profundos e animações fluidas com Framer Motion. A arquitetura é modular, com componentes estilizados via Styled Components e animações com Framer Motion. O código usa ESLint, Prettier e checagem de tipos do TypeScript, e o deploy é feito na Vercel.',
       technologies: [
         'React',
         'TypeScript',
@@ -175,7 +175,7 @@ const Projects: React.FC<ProjectsProps> = ({ className }) => {
       description:
         'Sistema de design modular e acessível inspirado no GitHub, com documentação interativa e testes automatizados.',
       fullDescription:
-        'Uma biblioteca de componentes de alta fidelidade desenvolvida com foco em modularidade e escalabilidade. O projeto aplica a metodologia Atomic Design (separando Átomos, Moléculas e Organismos) e conta com documentação viva via Storybook 8. Possui 100% de cobertura de testes unitários com Jest e pipeline de CI/CD configurado no GitHub Actions para deploy automático. Desenvolvido como desafio prático avançado de UX/UI.',
+        'Uma biblioteca de componentes de alta fidelidade desenvolvida com foco em modularidade e escalabilidade. O projeto aplica a metodologia Atomic Design (separando Átomos, Moléculas e Organismos) e conta com documentação viva via Storybook 8. Conta com testes unitários com Jest e Testing Library nos principais componentes e documentação viva via Storybook 8. Desenvolvido como projeto de estudo de Design System e UX/UI.',
       technologies: [
         'React',
         'TypeScript',
@@ -183,7 +183,6 @@ const Projects: React.FC<ProjectsProps> = ({ className }) => {
         'Jest',
         'Sass',
         'Atomic Design',
-        'CI/CD',
       ],
       category: 'design',
       githubUrl: 'https://github.com/lh5818181/github-design-system',
@@ -194,9 +193,9 @@ const Projects: React.FC<ProjectsProps> = ({ className }) => {
       id: '6',
       title: 'BeTalent - API de Pagamentos Multi-Gateway',
       description:
-        'API RESTful para gerenciamento de pagamentos com fallback automático entre gateways, autenticação via tokens e 50 testes funcionais passando.',
+        'API RESTful para gerenciamento de pagamentos com fallback automático entre gateways e autenticação via tokens. Projeto de estudo de back-end com AdonisJS e TypeScript.',
       fullDescription:
-        'Sistema backend completo de pagamentos multi-gateway desenvolvido com AdonisJS e TypeScript. A API processa compras calculando o valor via backend a partir de múltiplos produtos e quantidades, tentando o pagamento no gateway de maior prioridade e fazendo fallback automático para o próximo em caso de falha. Conta com autenticação via Access Tokens, CRUD de produtos, histórico completo de transações por cliente, gerenciamento de gateways com ativação/desativação e reordenação de prioridade. O projeto foi desenvolvido com TDD, possui 50 testes funcionais cobrindo todos os endpoints, e está containerizado com Docker Compose incluindo MySQL e mock dos gateways.',
+        'Sistema backend completo de pagamentos multi-gateway desenvolvido com AdonisJS e TypeScript. A API processa compras calculando o valor via backend a partir de múltiplos produtos e quantidades, tentando o pagamento no gateway de maior prioridade e fazendo fallback automático para o próximo em caso de falha. Conta com autenticação via Access Tokens, CRUD de produtos, histórico completo de transações por cliente, gerenciamento de gateways com ativação/desativação e reordenação de prioridade. O projeto foi desenvolvido seguindo TDD, com suíte de testes funcionais cobrindo os endpoints, e está containerizado com Docker Compose incluindo MySQL e mock dos gateways.',
       technologies: [
         'AdonisJS',
         'TypeScript',

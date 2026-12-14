@@ -233,9 +233,9 @@ const Footer: React.FC<FooterProps> = ({ className }) => {
               </FooterLogo>
 
               <FooterDescription>
-                Desenvolvedor Full-Stack apaixonado por criar experiências
-                digitais inovadoras e soluções tecnológicas que fazem a
-                diferença.
+                Estudante de Análise e Desenvolvimento de Sistemas e
+                desenvolvedor Full Stack em formação, buscando estágio em
+                programação.
               </FooterDescription>
 
               <FooterSocials>

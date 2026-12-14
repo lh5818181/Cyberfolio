@@ -5,15 +5,10 @@ import { Code, Palette, Zap, Globe } from 'lucide-react';
 import {
   SiSpringboot,
   SiMysql,
-  SiMongodb,
-  SiPostgresql,
   SiOpenjdk,
-  SiPhp,
-  SiCplusplus,
-  SiSharp,
   SiDocker,
+  SiJest,
 } from 'react-icons/si';
-import { GiTestTubes } from 'react-icons/gi'; // para testes (JUnit, Mockito)
 
 // 1. Importar os ícones de tecnologia da react-icons
 import {
@@ -24,7 +19,7 @@ import {
   FaGithub,
   FaSass,
   FaFigma,
-  FaDatabase, // para JDBC e bancos genéricos
+  FaDatabase, // para banco de dados genérico
 } from 'react-icons/fa';
 
 import {
@@ -34,7 +29,6 @@ import {
   SiTailwindcss,
   SiStyledcomponents,
   SiTestinglibrary,
-  SiCypress,
   SiVercel,
 } from 'react-icons/si';
 
@@ -110,7 +104,7 @@ interface AboutProps {
  */
 const About: React.FC<AboutProps> = ({ className }) => {
   // Novo estado para controlar a aba ativa
-  const [activeStack, setActiveStack] = useState<'frontend' | 'backend'>(
+  const [activeStack, setActiveStack] = useState<'frontend' | 'backend' | 'studying'>(
     'frontend'
   );
 
@@ -118,10 +112,10 @@ const About: React.FC<AboutProps> = ({ className }) => {
    * Estatísticas do desenvolvedor
    */
   const stats: Stat[] = [
-    { number: '1000+', label: 'Horas de Código' },
-    { number: '10+', label: 'Projetos de Estudo' },
-    { number: '2', label: 'Formações Concluídas' },
-    { number: '100%', label: 'Aprendizado Contínuo' },
+    { number: '8', label: 'Projetos publicados' },
+    { number: '144h', label: 'Voluntariado front-end (Lacrei Saúde)' },
+    { number: '1', label: 'Formação EBAC concluída' },
+    { number: 'ADS', label: 'em andamento (Estácio)' },
   ];
 
   /**
@@ -131,36 +125,32 @@ const About: React.FC<AboutProps> = ({ className }) => {
     { name: 'React', icon: FaReact },
     { name: 'TypeScript', icon: SiTypescript },
     { name: 'JavaScript', icon: SiJavascript },
-    { name: 'Next.js', icon: SiNextdotjs },
     { name: 'HTML5', icon: FaHtml5 },
     { name: 'CSS3', icon: FaCss3Alt },
-    { name: 'Git', icon: FaGitAlt },
-    { name: 'Github', icon: FaGithub },
+    { name: 'Styled Components', icon: SiStyledcomponents },
     { name: 'SASS', icon: FaSass },
     { name: 'Tailwind CSS', icon: SiTailwindcss },
-    { name: 'Styled Components', icon: SiStyledcomponents },
-    { name: 'Testing Library', icon: SiTestinglibrary },
-    { name: 'Cypress', icon: SiCypress },
+    { name: 'Git', icon: FaGitAlt },
+    { name: 'GitHub', icon: FaGithub },
     { name: 'Vercel', icon: SiVercel },
     { name: 'Figma', icon: FaFigma },
+    { name: 'Jest', icon: SiJest },
+    { name: 'Testing Library', icon: SiTestinglibrary },
   ];
 
   const technologiesBack: Technology[] = [
     { name: 'Java', icon: SiOpenjdk },
     { name: 'Lógica de Programação', icon: Code },
     { name: 'Estrutura de Dados', icon: FaDatabase },
+    { name: 'APIs REST', icon: FaDatabase },
+    { name: 'SQL (básico)', icon: FaDatabase },
+  ];
+
+  const technologiesStudying: Technology[] = [
     { name: 'Spring Boot', icon: SiSpringboot },
-    { name: 'APIs RESTful', icon: FaDatabase },
-    { name: 'MySQL', icon: SiMysql },
-    { name: 'JDBC', icon: FaDatabase },
-    { name: 'JUnit', icon: GiTestTubes },
-    { name: 'Mockito', icon: GiTestTubes },
-    { name: 'MongoDB', icon: SiMongodb },
-    { name: 'PostgreSQL', icon: SiPostgresql },
-    { name: 'PHP', icon: SiPhp },
-    { name: 'C++', icon: SiCplusplus },
-    { name: 'C#', icon: SiSharp },
+    { name: 'Next.js', icon: SiNextdotjs },
     { name: 'Docker', icon: SiDocker },
+    { name: 'MySQL', icon: SiMysql },
   ];
 
   /**
@@ -171,25 +161,25 @@ const About: React.FC<AboutProps> = ({ className }) => {
       icon: Code,
       title: 'Front-End & Design Systems',
       description:
-        'Especialista em React e TypeScript, com foco em arquitetura modular (Atomic Design) e acessibilidade (WCAG). Experiência real na evolução de Design Systems e criação de interfaces responsivas com foco em UX e performance.',
+        'Desenvolvimento front-end com React e TypeScript, com foco em componentes reutilizáveis (Atomic Design), acessibilidade (WCAG) e interfaces responsivas. Experiência prática em Design System como voluntário na Lacrei Saúde.',
     },
     {
       icon: Palette,
       title: 'Back-End & Integrações',
       description:
-        'Desenvolvimento de APIs RESTful utilizando Java e Spring Boot. Experiência na integração segura de dados no Front-End, consumo de serviços complexos e manipulação de bancos de dados SQL e NoSQL.',
+        'Estudos de back-end com Java e Spring Boot (noções básicas) e conceitos de APIs REST. No front-end, consumo de APIs públicas nos meus projetos, como NASA e Spotify no Visualizador APOD. Banco de dados em estudo na faculdade e nos cursos.',
     },
     {
       icon: Zap,
-      title: 'Qualidade & Estabilização',
+      title: 'Qualidade & Testes',
       description:
-        'Foco em Clean Code e redução de débito técnico. Atuação em auditoria de Design Tokens e implementação de testes automatizados (Jest, Testing Library, JUnit e Mockito) para garantir estabilidade em ambientes de produção.',
+        'Preocupação com código limpo e organizado. Testes unitários com Jest e Testing Library nos meus projetos e na Lacrei Saúde, onde também participei da auditoria de Design Tokens do Design System.',
     },
     {
       icon: Globe,
-      title: 'DevOps & Performance',
+      title: 'Deploy & Ferramentas',
       description:
-        'Automação de fluxos com CI/CD (GitHub Actions) e otimização de entrega de mídias via Cloudinary CDN. Gestão de deploys em ambientes de Staging/Produção e familiaridade com Docker e infraestrutura escalável.',
+        'Publicação dos meus projetos na Vercel e no GitHub Pages, versionamento com Git e GitHub e organização do código com ESLint e Prettier. Em estudo: Docker e automação com GitHub Actions.',
     },
   ];
 
@@ -275,7 +265,7 @@ const About: React.FC<AboutProps> = ({ className }) => {
   const STACKS = [
     { id: 'frontend', name: 'Front End', data: technologiesFront },
     { id: 'backend', name: 'Back End', data: technologiesBack },
-    // Adicione outras stacks se necessário (ex: 'devops')
+    { id: 'studying', name: 'Em estudo', data: technologiesStudying },
   ];
 
   return (
@@ -291,20 +281,26 @@ const About: React.FC<AboutProps> = ({ className }) => {
           <SectionTitle variants={itemVariants}>Sobre Mim</SectionTitle>
 
           <Description variants={itemVariants}>
-            Sou Desenvolvedor Full-Stack, formado nos cursos de Front-End e
-            Back-End Java pela EBAC, e graduando em Análise e Desenvolvimento
-            de Sistemas pela Estácio. Minha trajetória combina fundamentação
-            acadêmica (redes, banco de dados, arquitetura de computadores,
-            segurança da informação) com prática de mercado — atuei como
-            desenvolvedor front-end voluntário no projeto Lacrei Saúde, onde
-            apliquei acessibilidade (WCAG) e Atomic Design em um contexto
-            real.
+            Sou estudante de Análise e Desenvolvimento de Sistemas (ADS) na
+            Estácio, com conclusão prevista para 2028, e desenvolvedor Full
+            Stack em formação — concluí o curso Desenvolvedor Full Stack Java
+            da EBAC em 2025. Busco minha primeira oportunidade de estágio em
+            programação.
             <br />
             <br />
-            Tenho facilidade para aprender novas stacks rapidamente: já
-            construí aplicações com React, Next.js e Java/Spring Boot, além de
-            experiência inicial com PHP, C++ e C#, sempre buscando entender a
-            fundo como as coisas funcionam antes de escalar em complexidade.
+            Na prática, construo projetos próprios com React, TypeScript e
+            JavaScript, todos publicados com código aberto no GitHub, e atuei
+            como desenvolvedor front-end voluntário na Lacrei Saúde,
+            trabalhando com acessibilidade (WCAG), Atomic Design e Design
+            System em um contexto real. No back-end, estou estudando Java e
+            Spring Boot, ainda em noções básicas.
+            <br />
+            <br />
+            Antes da área de tecnologia, trabalhei com rotinas
+            administrativas e fiscais, e-commerce, cadastro de produtos,
+            gestão de pedidos e atendimento ao cliente — experiência que me
+            deu visão de processo, organização e comunicação com áreas de
+            negócio. Inglês intermediário.
           </Description>
 
           {/* Estatísticas */}
@@ -345,7 +341,7 @@ const About: React.FC<AboutProps> = ({ className }) => {
                   key={stack.id}
                   $isActive={activeStack === stack.id}
                   onClick={() =>
-                    setActiveStack(stack.id as 'frontend' | 'backend')
+                    setActiveStack(stack.id as 'frontend' | 'backend' | 'studying')
                   }
                 >
                   {stack.name}

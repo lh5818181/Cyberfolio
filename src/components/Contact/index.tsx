@@ -316,9 +316,9 @@ const Contact: React.FC<ContactProps> = ({ className }) => {
           <SectionTitle variants={itemVariants}>Vamos Conversar</SectionTitle>
 
           <ContactDescription variants={itemVariants}>
-            Estou sempre aberto a novas oportunidades e projetos interessantes.
-            Entre em contato comigo através dos canais abaixo ou envie uma
-            mensagem diretamente pelo formulário.
+            Busco minha primeira oportunidade de estágio em programação
+            (front-end ou full stack). Se você recruta ou conhece uma vaga, me
+            chama por e-mail ou LinkedIn — respondo rápido.
           </ContactDescription>
 
           <ContactList variants={itemVariants}>

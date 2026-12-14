@@ -126,7 +126,7 @@ const Hero: React.FC<HeroProps> = ({ className }) => {
           {/* Badge de status */}
           <StatusBadge variants={itemVariants}>
             <StatusDot />
-            Disponível para Oportunidades
+            Buscando estágio em programação
           </StatusBadge>
 
           {/* Título principal com efeito de digitação */}
@@ -146,12 +146,12 @@ const Hero: React.FC<HeroProps> = ({ className }) => {
 
           {/* Subtítulo */}
           <Subtitle variants={itemVariants}>
-            Desenvolvedor Full-Stack | Formado em Front-End e Back-End Java pela EBAC | Graduando em Análise e Desenvolvimento de Sistemas
+            Estudante de Análise e Desenvolvimento de Sistemas | Desenvolvedor Full Stack em formação | React, TypeScript e Java
           </Subtitle>
 
           {/* Descrição */}
           <Description variants={itemVariants}>
-            Construo interfaces modernas com React, Next.js e TypeScript, e sistemas back-end robustos com Java e Spring Boot. Tenho facilidade para me adaptar a novas linguagens e frameworks — já transitei entre JavaScript, Java e C#/C++ — e estou sempre em busca do próximo desafio técnico para aprender.
+            Construo interfaces com React, TypeScript e JavaScript e estou estudando back-end com Java e Spring Boot (noções básicas, em estudo). Sou estudante de Análise e Desenvolvimento de Sistemas e busco minha primeira oportunidade de estágio em programação para aprender com uma equipe experiente e evoluir como desenvolvedor.
           </Description>
 
           {/* Botões de ação */}
