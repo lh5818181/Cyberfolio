@@ -32,7 +32,6 @@ import {
   FormTextarea,
   SubmitButton,
   FormMessage,
-  LoadingSpinner,
 } from './styles';
 
 /**
@@ -76,9 +75,9 @@ interface ContactProps {
  * Seção de contato com:
  * - Informações de contato (email, telefone, localização)
  * - Links para redes sociais
- * - Formulário de contato funcional
+ * - Formulário que envia a mensagem pelo WhatsApp
  * - Validação de campos
- * - Estados de loading e feedback
+ * - Feedback de envio
  * - Animações de entrada escalonadas
  */
 const Contact: React.FC<ContactProps> = ({ className }) => {
@@ -90,8 +89,7 @@ const Contact: React.FC<ContactProps> = ({ className }) => {
     message: '',
   });
 
-  // Estados de controle
-  const [isLoading, setIsLoading] = useState<boolean>(false);
+  // Estado de feedback
   const [message, setMessage] = useState<{
     type: 'success' | 'error';
     text: string;
@@ -197,12 +195,10 @@ const Contact: React.FC<ContactProps> = ({ className }) => {
   };
 
   /**
-   * Função para enviar formulário
+   * Função para enviar o formulário pelo WhatsApp
    * @param e - Evento de submit
    */
-  const handleSubmit = async (
-    e: React.FormEvent<HTMLFormElement>
-  ): Promise<void> => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>): void => {
     e.preventDefault();
 
     // Limpa mensagens anteriores
@@ -213,34 +209,53 @@ const Contact: React.FC<ContactProps> = ({ className }) => {
       return;
     }
 
-    setIsLoading(true);
+    // Reutiliza o telefone já exibido nas informações de contato
+    const phone = contactInfo
+      .find((info) => info.label === 'Telefone')
+      ?.value.replace(/\D/g, '');
 
-    try {
-      // Simula envio do formulário (substitua por sua lógica real)
-      await new Promise((resolve) => setTimeout(resolve, 2000));
-
-      // Sucesso
-      setMessage({
-        type: 'success',
-        text: 'Mensagem enviada com sucesso! Retornarei em breve.',
-      });
-
-      // Limpa formulário
-      setFormData({
-        name: '',
-        email: '',
-        subject: '',
-        message: '',
-      });
-    } catch (error) {
-      // Erro
+    if (!phone) {
       setMessage({
         type: 'error',
-        text: 'Erro ao enviar mensagem. Tente novamente.',
+        text: 'Não foi possível abrir o WhatsApp. Use o telefone ou o e-mail ao lado.',
       });
-    } finally {
-      setIsLoading(false);
+      return;
     }
+
+    const text = [
+      `Olá! Meu nome é ${formData.name.trim()}.`,
+      `E-mail: ${formData.email.trim()}`,
+      `Assunto: ${formData.subject.trim()}`,
+      '',
+      formData.message.trim(),
+    ].join('\n');
+
+    const opened = window.open(
+      `https://wa.me/${phone}?text=${encodeURIComponent(text)}`,
+      '_blank',
+      'noopener,noreferrer'
+    );
+
+    if (!opened) {
+      setMessage({
+        type: 'error',
+        text: 'O navegador bloqueou a abertura do WhatsApp. Permita pop-ups para este site e tente de novo.',
+      });
+      return;
+    }
+
+    setMessage({
+      type: 'success',
+      text: 'Abrindo o WhatsApp com sua mensagem pronta. É só confirmar o envio por lá.',
+    });
+
+    // Limpa formulário
+    setFormData({
+      name: '',
+      email: '',
+      subject: '',
+      message: '',
+    });
   };
 
   /**
@@ -318,7 +333,7 @@ const Contact: React.FC<ContactProps> = ({ className }) => {
           <ContactDescription variants={itemVariants}>
             Busco minha primeira oportunidade de estágio em programação
             (front-end ou full stack). Se você recruta ou conhece uma vaga, me
-            chama por e-mail ou LinkedIn — respondo rápido.
+            chama pelo formulário, e-mail ou LinkedIn — respondo rápido.
           </ContactDescription>
 
           <ContactList variants={itemVariants}>
@@ -447,22 +462,11 @@ const Contact: React.FC<ContactProps> = ({ className }) => {
 
           <SubmitButton
             type="submit"
-            disabled={isLoading}
-            $loading={isLoading}
-            whileHover={!isLoading ? { scale: 1.05 } : {}}
-            whileTap={!isLoading ? { scale: 0.95 } : {}}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
           >
-            {isLoading ? (
-              <>
-                <LoadingSpinner />
-                Enviando...
-              </>
-            ) : (
-              <>
-                <Send size={20} />
-                Enviar Mensagem
-              </>
-            )}
+            <Send size={20} />
+            Enviar pelo WhatsApp
           </SubmitButton>
         </ContactForm>
       </ContactContent>
